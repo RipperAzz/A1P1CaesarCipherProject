@@ -1,13 +1,17 @@
 package inscaparrella.caesarcipher;
-import java.util.Scanner;
 
+import java.util.Scanner;
+//
 public class CaesarCipherMain {
-    static void main(String[] args) {
+    static void main() {
         Scanner scanner = new Scanner(System.in);
-        int option, code, nmodul;
+        int option, code, common_code, counter = 0, indexP = 0, appears = 0, codeMax = 0, vuelta = 0;
+        //int correct;
         char exit, letter;
-        boolean is_letter, running = true;
-        String plain_text, coded_text;
+        // char [] common_letters = {'e', 'a', 's', 'i', 'r'};
+        String common_letters = "easir";
+        boolean running = true;
+        String plain_text, coded_text, cracked_text;
         int key;
         do {
             System.out.print("""
@@ -15,6 +19,7 @@ public class CaesarCipherMain {
                     Opcio 0: Sortir
                     Opcio 1: xifrar un text
                     Opcio 2: desxifrar un text
+                    Opcio 3: Hackejar (admin only)
                     
                     : """);
 
@@ -53,23 +58,11 @@ public class CaesarCipherMain {
 
                     for (int i = 0; i < plain_text.length(); i++) {
                         code = plain_text.codePointAt(i);
-                        is_letter = code >= 97 && code <= 122;
-
-                        if (is_letter) {
-                            code += key;
-                            if (code > 122) {
-                                code -= 26;
-                            }
-                            letter = (char) code;
-                        } else {
-                            nmodul = (key % 10) + 1;
-                            code += nmodul;
-                            if (code > 57) {
-                                code -= 10;
-                            }
-                            letter = (char) code;
-
+                        code += key;
+                        if (code > 122) {
+                            code -= 26;
                         }
+                        letter = (char) code;
                         coded_text += letter;
                     }
                     System.out.println("Text xifrat: " + coded_text + "\n");
@@ -88,7 +81,7 @@ public class CaesarCipherMain {
                     do {
                         plain_text = scanner.nextLine();
                         plain_text = plain_text.toLowerCase().replace("\s","");
-                        if (!plain_text.matches("[A-Za-z0-9]+")) {
+                        if (!plain_text.matches("[a-z0-9]+")) {
                             System.out.println("No es pot desxifrar la cadena introduida, no compleix amb les normes.");
                         }
                     } while (!plain_text.matches("[A-Za-z0-9]+"));
@@ -97,28 +90,59 @@ public class CaesarCipherMain {
 
                     for (int i = 0; i < plain_text.length(); i++) {
                         code = plain_text.codePointAt(i);
-                        is_letter = code >= 97 && code <= 122;
-
-                        if (is_letter) {
-                            code -= key;
-                            if (code < 97) {
-                                code += 26;
-                            }
-                            letter = (char) code;
-                        } else {
-                            nmodul = (key % 10) + 1;
-                            code -= nmodul;
-                            if (code < 57) {
-                                code += 10;
-                            }
-                            letter = (char) code;
-
+                        code -= key;
+                        if (code < 97) {
+                            code += 26;
                         }
+                        letter = (char) code;
                         coded_text += letter;
                     }
                     System.out.println("Text desxifrat: " + coded_text + "\n");
                     break;
 
+                case 3:
+                    System.out.print("Intodueix el teu text xifrat: ");
+                    coded_text = scanner.nextLine().toLowerCase();
+
+                    for (int i = 0; i < coded_text.length(); i++) {
+                        while (coded_text.indexOf(coded_text.charAt(i), indexP) != -1) {
+                            counter++;
+                            indexP = 1 + coded_text.indexOf(coded_text.charAt(i), indexP);
+                        }
+                        if (counter > appears) {
+                            codeMax = coded_text.codePointAt(i);
+                            appears = counter;
+                        }
+                    }
+
+                    do {
+                        cracked_text = "";
+                        common_code = common_letters.codePointAt(vuelta);
+                        key = Math.abs(common_code - codeMax);
+
+                        for (int i = 0; i < coded_text.length(); i++) {
+                            code = coded_text.codePointAt(i);
+                            code -= key;
+                            if (code < 97) {
+                                code += 26;
+                            }
+                            letter = (char) code;
+                            cracked_text += letter;
+                        }
+
+                        //  correct = scanner.nextInt();
+                        //  scanner.nextLine();
+                        // System.out.print("El text desxifrat es correcte? (y/n): ");
+                        // if (correct == 'y' || correct == 'Y') {
+                        // System.out.println("Text desxifrat correcte: " + cracked_text + "\n");
+                        // } else {System.out.println("No s'ha pogut trobar el text correcte "}
+
+
+                        System.out.println("Text desxifrat: " + cracked_text + "\n");
+                        vuelta++;
+
+                    } while(vuelta < 5);
+                    break;
 
                 default:
                     System.out.println("Opció no vàlida.\n");

@@ -1,13 +1,12 @@
 package inscaparrella.caesarcipher;
-
 import java.util.Scanner;
 
 public class CaesarCipherNonOfficial {
-    static void main() {
+    static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int option, code;
+        int option, code, nmodul;
         char exit, letter;
-        boolean running = true;
+        boolean is_letter, running = true;
         String plain_text, coded_text;
         int key;
         do {
@@ -54,11 +53,23 @@ public class CaesarCipherNonOfficial {
 
                     for (int i = 0; i < plain_text.length(); i++) {
                         code = plain_text.codePointAt(i);
-                        code += key;
-                        if (code > 122) {
-                            code -= 26;
+                        is_letter = code >= 97 && code <= 122;
+
+                        if (is_letter) {
+                            code += key;
+                            if (code > 122) {
+                                code -= 26;
+                            }
+                            letter = (char) code;
+                        } else {
+                            nmodul = (key % 10) + 1;
+                            code += nmodul;
+                            if (code > 57) {
+                                code -= 10;
+                            }
+                            letter = (char) code;
+
                         }
-                        letter = (char) code;
                         coded_text += letter;
                     }
                     System.out.println("Text xifrat: " + coded_text + "\n");
@@ -86,11 +97,23 @@ public class CaesarCipherNonOfficial {
 
                     for (int i = 0; i < plain_text.length(); i++) {
                         code = plain_text.codePointAt(i);
-                        code -= key;
-                        if (code < 97) {
-                            code += 26;
+                        is_letter = code >= 97 && code <= 122;
+
+                        if (is_letter) {
+                            code -= key;
+                            if (code < 97) {
+                                code += 26;
+                            }
+                            letter = (char) code;
+                        } else {
+                            nmodul = (key % 10) + 1;
+                            code -= nmodul;
+                            if (code < 57) {
+                                code += 10;
+                            }
+                            letter = (char) code;
+
                         }
-                        letter = (char) code;
                         coded_text += letter;
                     }
                     System.out.println("Text desxifrat: " + coded_text + "\n");
