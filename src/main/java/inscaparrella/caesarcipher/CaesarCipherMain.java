@@ -6,11 +6,11 @@ public class CaesarCipherMain {
     static void main() {
         Scanner scanner = new Scanner(System.in);
         int option, code, common_code, counter = 0, indexP = 0, appears = 0, codeMax = 0, vuelta = 0;
-        //int correct;
-        char exit, letter;
+        char exit, letter, correct;
         // char [] common_letters = {'e', 'a', 's', 'i', 'r'};
         String common_letters = "easir";
         boolean running = true;
+        boolean validate;
         String plain_text, coded_text, cracked_text;
         int key;
         do {
@@ -86,6 +86,24 @@ public class CaesarCipherMain {
                         }
                     } while (!plain_text.matches("[A-Za-z0-9]+"));
 
+                    /* Sense el matches:
+                    do {
+                        validate = true;
+                        plain_text = scanner.nextLine().toLowerCase();
+
+                        for (int i = 0; i < plain_text.length(); i++) {
+                            code = plain_text.codePointAt(i);
+                            if (!(code >= 97 && code <= 122)) {
+                                validate = false;
+                                break;
+                            }
+                        }
+
+                        if (!validate) {
+                            System.out.println("No es pot desxifrar la cadena introduida, no compleix amb les normes.");
+                        }
+                    } while (!validate);
+                    */
                     coded_text = "";
 
                     for (int i = 0; i < plain_text.length(); i++) {
@@ -130,18 +148,20 @@ public class CaesarCipherMain {
                             cracked_text += letter;
                         }
 
-                        //  correct = scanner.nextInt();
-                        //  scanner.nextLine();
-                        // System.out.print("El text desxifrat es correcte? (y/n): ");
-                        // if (correct == 'y' || correct == 'Y') {
-                        // System.out.println("Text desxifrat correcte: " + cracked_text + "\n");
-                        // } else {System.out.println("No s'ha pogut trobar el text correcte "}
+                        System.out.println("Desxifratge: " + cracked_text);
 
-
-                        System.out.println("Text desxifrat: " + cracked_text + "\n");
+                        System.out.print("El text desxifrat es correcte? (y/n): ");
+                        correct = scanner.next().charAt(0);
+                        scanner.nextLine();
+                        if (correct == 'y' || correct == 'Y') {
+                        System.out.println("Text desxifrat correcte: " + cracked_text);
+                        break;
+                        } else {
+                            System.out.println("No s'ha pogut trobar el text correcte");
+                        }
                         vuelta++;
 
-                    } while(vuelta < 5);
+                    } while(vuelta < common_letters.length());
                     break;
 
                 default:
